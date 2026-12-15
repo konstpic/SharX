@@ -1470,7 +1470,7 @@ create_compose_host() {
     cat > "$INSTALL_DIR/$COMPOSE_FILE" << EOF
 services:
   sharx:
-    image: harbor.sharxconnect.app/sharx/sharx:latest
+    image: docker.io/konstpic/sharx:latest
     container_name: sharx_app
     network_mode: host
     labels:
@@ -1527,7 +1527,7 @@ $(echo -e "$env_vars")
       - xui_network
 
   postgres:
-    image: harbor.sharxconnect.app/sharx/postgres:16-alpine
+    image: postgres:16-alpine
     container_name: sharx_postgres
     network_mode: host
     environment:
@@ -1576,7 +1576,7 @@ create_compose_bridge() {
     cat > "$INSTALL_DIR/$COMPOSE_FILE" << EOF
 services:
   sharx:
-    image: harbor.sharxconnect.app/sharx/sharx:latest
+    image: docker.io/konstpic/sharx:latest
     container_name: sharx_app
     labels:
       com.centurylinklabs.watchtower.enable: "true"
@@ -1647,7 +1647,7 @@ $(echo -e "$env_vars")
       - xui_network
 
   postgres:
-    image: harbor.sharxconnect.app/sharx/postgres:16-alpine
+    image: postgres:16-alpine
     container_name: sharx_postgres
     ports:
       - "5432:5432"

@@ -4,7 +4,7 @@
 # Image: beatkind/watchtower — see https://github.com/beatkind/watchtower
 services:
   sharx:
-    image: harbor.sharxconnect.app/sharx/sharx:latest
+    image: docker.io/konstpic/sharx:latest
     container_name: sharx_app
     labels:
       com.centurylinklabs.watchtower.enable: "true"
@@ -78,7 +78,7 @@ services:
       - sharx_network
 
   postgres:
-    image: harbor.sharxconnect.app/sharx/postgres:16-alpine
+    image: postgres:16-alpine
     container_name: sharx_postgres
     ports:
       - "5432:5432"

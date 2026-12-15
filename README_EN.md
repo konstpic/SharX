@@ -261,7 +261,7 @@ sudo bash install.sh
 
 **Watchtower** (`sharx_watchtower`) runs in the same `docker compose` stack. The panel uses `XUI_DOCKER_UPDATER_URL` and `XUI_DOCKER_UPDATER_TOKEN` to call its HTTP API (no public port) and pull a new `sharx` image with `com.centurylinklabs.watchtower.enable: "true"`. The **in-panel update button** usually goes through this path. For production, set `WATCHTOWER_HTTP_API_TOKEN` in `.env` (e.g. `openssl rand -hex 24`).
 
-**Note:** if the panel image was built with `build:` in compose, the image name looks like `sharx-code-sharx` — that is **not** a registry path. Watchtower will `docker pull` that name, Docker Hub will be queried (`library/...`) and the pull fails with 401 or “does not exist”. For production, set a **published image** in `docker-compose.yml`, e.g. `image: harbor.sharxconnect.app/sharx/sharx:1.1.2` (and remove/comment the `build` for the panel), run `docker login harbor.sharxconnect.app`, and recreate the container. Then the UI update path and Watchtower can pull new builds.
+For automatic Watchtower updates, set `image: docker.io/konstpic/sharx:latest` on the `sharx` service in place of `build:` or the old Harbor reference. Keep your existing volumes and settings. Run `docker compose pull sharx` and `docker compose up -d --no-deps sharx`. To pin a release, replace `latest` with its version number.
 
 You can also:
 

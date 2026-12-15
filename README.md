@@ -21,6 +21,19 @@ This version brings a modern, Docker-first architecture, **multi-node** workers,
 
 Эта версия даёт современную Docker-сборку, **multi-node** worker-узлы, **визуальный конструктор страницы подписки**, **веб-сессии в зашифрованных cookie** и **опциональную наблюдаемость** (метрики в формате Prometheus, опционально Loki/VictoriaMetrics в настройках, JSON дашборда для Grafana).
 
+## Docker Hub · Linux amd64
+
+[Panel](https://hub.docker.com/r/konstpic/sharx) · [Node](https://hub.docker.com/r/konstpic/sharxnode) · [Balancer](https://hub.docker.com/r/konstpic/sharxbalancer)
+
+```sh
+docker pull konstpic/sharx:latest
+docker pull konstpic/sharxnode:latest
+docker pull konstpic/sharxbalancer:latest
+```
+
+Use `:latest` for Watchtower updates or pin a version such as `:2.15.3`. Harbor remains a mirror.
+Для автообновлений оставьте `:latest`. Для установки конкретного релиза укажите версию, например `:2.15.3`. Harbor остаётся зеркалом.
+
 ## Demo / Демо
 
 ![Panel demo](./assets/panel-demo.gif)
@@ -221,7 +234,7 @@ sudo ./install.sh
 - Renew SSL certificates
 - View logs and status
 
-**Panel updates / Обновление панели:** **Watchtower** in the same stack + `XUI_DOCKER_UPDATER_*` (in-UI update), or `docker compose pull` + `up -d`, or the SharX script **Update Panel** (pulls `sharx` + `watchtower`). / **Watchtower** в стеке и UI, либо `docker compose pull`, либо **2)** в `install_*.sh`. Set `WATCHTOWER_HTTP_API_TOKEN` in production. / `WATCHTOWER_HTTP_API_TOKEN` в `.env` для production. If you used `build:` in compose, the image name (e.g. `sharx-code-sharx`) is not pullable; use a Harbor `image:` and `docker login` — see README_RU/EN.
+**Panel updates / Обновление панели:** **Watchtower** in the same stack + `XUI_DOCKER_UPDATER_*` (in-UI update), or `docker compose pull` + `up -d`, or the SharX script **Update Panel** (pulls `sharx` + `watchtower`). / **Watchtower** в стеке и UI, либо `docker compose pull`, либо **2)** в `install_*.sh`. Set `WATCHTOWER_HTTP_API_TOKEN` in production. / `WATCHTOWER_HTTP_API_TOKEN` в `.env` для production. If you used `build:` in compose, the image name (e.g. `sharx-code-sharx`) is not pullable; use `image: docker.io/konstpic/sharx:latest` — see README_RU/EN.
 
 **Remote nodes / Удалённые узлы:** enable **multi-node**, **add node** and copy **`docker-compose.yml`** from the modal (`PANEL_URL` + `SECRET_KEY` pairing), then on the worker `docker compose up -d --build`. Manage in **Nodes** / **Geography**. Install script only deploys the panel. / Включите **multi-node**, в **Нодах** скопируйте compose из модалки, на узле — `docker compose up -d --build`. Подробно: [node/README.md](https://github.com/konstpic/sharx-code/blob/main/node/README.md).
 
@@ -248,9 +261,11 @@ sudo ./install.sh
    ```yaml
    services:
      sharx:
-       image: harbor.sharxconnect.app/sharx/sharx:latest  # Specify version here / Укажите версию здесь
+       image: docker.io/konstpic/sharx:latest  # Specify version here / Укажите версию здесь
      postgres:
-       image: harbor.sharxconnect.app/sharx/postgres:16-alpine
+       image: postgres:16-alpine
+   ```
+
    ```yaml
    XUI_DB_PASSWORD: your_secure_password
    POSTGRES_PASSWORD: your_secure_password
