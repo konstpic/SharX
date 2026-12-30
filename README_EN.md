@@ -1,12 +1,19 @@
 # SharX
 
-[English](README_EN.md) | [Русский](README_RU.md) | [فارسی](README_FA.md)
+[English](README_EN.md) · [Русский](README_RU.md) · [فارسی](README_FA.md)
 
-## Welcome to SharX
+## From your first VPS to a working VPN subscription
 
-**SharX** is an independent, multi-node proxy infrastructure management platform—not just an Xray panel. It brings centralized control of servers, clients, inbounds, subscriptions and multiple proxy cores into one system, with Docker-first deployment, a visual subscription page builder and optional observability.
+Manage Xray, AmneziaWG and Telemt on your own servers. Give each client one link. When you change the hosts in a bundle, clients get the new list the next time their apps refresh.
 
-This version brings a modern, Docker-first architecture, **multi-node** workers, a **visual subscription page builder**, **encrypted cookie web sessions** (`web/web.go`), and **optional observability**: Prometheus text metrics at `{basePath}panel/metrics`, optional Loki / VictoriaMetrics endpoints in panel settings, and a downloadable Grafana dashboard JSON for your own stack.
+[**Install SharX**](#installation) · [Take the tour](https://sharxconnect.app/) · [Interactive guide](https://sharxconnect.app/#wiki) · [API reference](https://sharxconnect.app/#api)
+
+1. **Connect a VPS.** Install the panel, enable **Multi-Node** and choose SSH installation under **Nodes**. Compare the SSH host key fingerprint with the one in your provider’s server console. Confirm only if they match.
+2. **Choose a configuration.** Open the community gallery under **Inbounds**. Import a template, review its settings and assign the inbound to a node. You can also share your own templates. Use **?** on the Nodes, Inbounds, Hosts and Clients pages for help with each step.
+3. **Share one link.** Add the node’s host to a bundle, assign the bundle to a client and share their subscription link. Customize the page with setup instructions for the apps your clients use.
+4. **Monitor the network.** Follow a route on the **Network Map**. On your dashboard, compare traffic, API latency and node availability over time.
+
+[![SharX Network Overview with live traffic charts, topology and node status](https://raw.githubusercontent.com/konstpic/sharx-code/v2.18.0/docs/images/v2.18.0/dashboard-mandarin.png)](https://sharxconnect.app/)
 
 ## Demo
 
@@ -169,11 +176,8 @@ More detail: [bundles](https://github.com/konstpic/sharx-code/blob/main/docs/arc
 - **Grafana dashboard JSON**: Export from the panel (settings API) to import into **your** Grafana; the default `docker-compose` does **not** ship Grafana/Prometheus/Loki containers.
 
 ### New Distribution Model
-- **Docker-Based**: Pre-built Docker images for easy deployment
-- **Cross-Platform**: Works on any OS and CPU architecture
-- **Fast Installation**: Download ready images in 5–10 seconds
-- **No Compilation**: No need to compile code on weak servers
-- **Easy Migration**: Simple container-based migration and scaling
+
+Docker Hub provides **Linux amd64 (x86-64)** images for the panel (`konstpic/sharx`), node (`konstpic/sharxnode`) and balancer (`konstpic/sharxbalancer`). You can run them without compiling SharX on your server.
 
 ### Device HWID (Beta)
 - **Hardware Identification**: Device identification by unique hardware ID for enhanced security
@@ -418,6 +422,10 @@ The panel container is recreated with a new image; your **PostgreSQL** data on t
    - Check that the browser shows a valid SSL certificate
 
 ### Remote nodes (multi-node)
+
+**SSH installation.** In **Nodes**, add a node, enter the VPS address and SSH username, then choose a password or private key. Compare the host key fingerprint with the one from the server console. If they match, confirm to let SharX install the node and check its connection.
+
+**Manual installation with Docker Compose**
 
 1. Install the **panel**, then enable **multi-node** mode in settings.
 2. In **Nodes**, use **add node** — copy the **`docker-compose.yml`** snippet from the modal (already filled with **`PANEL_URL`** and **`SECRET_KEY`** from pairing).

@@ -1,25 +1,22 @@
-<div align="center">
+# SharX
 
-<!-- SharX Hero Section -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,3,5,30&height=300&section=header&text=SharX&fontSize=70&fontAlignY=40&animation=fadeIn&fontColor=gradient&desc=Proxy%20Infrastructure%20%7C%20Multi-Node%20%7C%20Multi-Core&descSize=25&descAlignY=60" width="100%"/>
+[English](README_EN.md) · [Русский](README_RU.md) · [فارسی](README_FA.md)
 
-</div>
+**Run your own VPN network. Give each client one link.** SharX manages Xray, AmneziaWG and Telemt on your servers. Change the hosts in a bundle and clients get the new list on their next subscription refresh.
 
-<div align="center">
+**Своя VPN-сеть и одна ссылка на клиента.** SharX управляет Xray, AmneziaWG и Telemt на ваших серверах. Меняйте хосты в пакете, и при следующем обновлении подписки клиент получит новый список по той же ссылке.
 
-[English](README_EN.md) | [Русский](README_RU.md) | [فارسی](README_FA.md)
+[**Install SharX / Установить**](#quick-start--быстрый-старт) · [Product tour / Обзор](https://sharxconnect.app/) · [Interactive guide / Справка](https://sharxconnect.app/#wiki) · [API](https://sharxconnect.app/#api)
 
-</div>
+**From VPS to subscription.** Let SharX install a node over SSH. Import a community template or share your own. Use **?** in the panel to see what each section does, then add a host to a bundle and send your client the subscription link.
 
-## Welcome to SharX / Добро пожаловать в SharX
+**От VPS до подписки.** SharX сам установит ноду по SSH. Выберите шаблон из галереи сообщества или поделитесь своим. Кнопка **?** в панели подскажет, как работать с нодами, подключениями и хостами. Добавьте хост в пакет и отправьте клиенту ссылку на подписку.
 
-**SharX** is an independent, multi-node proxy infrastructure management platform. It brings centralized control of servers, clients, inbounds, subscriptions and multiple proxy cores into one system, with Docker-first deployment, a visual subscription page builder and optional observability.
+[![SharX Network Overview · Обзор сети в SharX](https://raw.githubusercontent.com/konstpic/sharx-code/v2.18.0/docs/images/v2.18.0/dashboard-mandarin.png)](https://sharxconnect.app/)
 
-**SharX** — самостоятельная мультинодная платформа управления прокси-инфраструктурой. Она объединяет управление серверами, клиентами, входящими подключениями, подписками и несколькими прокси-ядрами с развёртыванием через Docker, визуальным конструктором страниц подписки и наблюдаемостью.
+Follow connections on the **Network Map** and track traffic, node availability and API latency on your dashboard.
 
-This version brings a modern, Docker-first architecture, **multi-node** workers, a **visual subscription page builder**, **encrypted cookie-based web sessions**, and **optional observability** hooks (Prometheus text metrics, optional Loki / VictoriaMetrics in settings, Grafana dashboard JSON export).
-
-Эта версия даёт современную Docker-сборку, **multi-node** worker-узлы, **визуальный конструктор страницы подписки**, **веб-сессии в зашифрованных cookie** и **опциональную наблюдаемость** (метрики в формате Prometheus, опционально Loki/VictoriaMetrics в настройках, JSON дашборда для Grafana).
+На **карте сети** видны связи между узлами, на дашборде — трафик, доступность нод и задержка API.
 
 ## Docker Hub · Linux amd64
 
@@ -236,7 +233,7 @@ sudo ./install.sh
 
 **Panel updates / Обновление панели:** **Watchtower** in the same stack + `XUI_DOCKER_UPDATER_*` (in-UI update), or `docker compose pull` + `up -d`, or the SharX script **Update Panel** (pulls `sharx` + `watchtower`). / **Watchtower** в стеке и UI, либо `docker compose pull`, либо **2)** в `install_*.sh`. Set `WATCHTOWER_HTTP_API_TOKEN` in production. / `WATCHTOWER_HTTP_API_TOKEN` в `.env` для production. If you used `build:` in compose, the image name (e.g. `sharx-code-sharx`) is not pullable; use `image: docker.io/konstpic/sharx:latest` — see README_RU/EN.
 
-**Remote nodes / Удалённые узлы:** enable **multi-node**, **add node** and copy **`docker-compose.yml`** from the modal (`PANEL_URL` + `SECRET_KEY` pairing), then on the worker `docker compose up -d --build`. Manage in **Nodes** / **Geography**. Install script only deploys the panel. / Включите **multi-node**, в **Нодах** скопируйте compose из модалки, на узле — `docker compose up -d --build`. Подробно: [node/README.md](https://github.com/konstpic/sharx-code/blob/main/node/README.md).
+**Manual node setup / Ручная установка ноды.** Enable **multi-node**, **add node** and copy **`docker-compose.yml`** from the modal (`PANEL_URL` + `SECRET_KEY` pairing), then on the worker `docker compose up -d --build`. Manage in **Nodes** / **Geography**. Install script only deploys the panel. / Включите **multi-node**, в **Нодах** скопируйте compose из модалки, на узле — `docker compose up -d --build`. Подробно: [node/README.md](https://github.com/konstpic/sharx-code/blob/main/node/README.md).
 
 </details>
 
